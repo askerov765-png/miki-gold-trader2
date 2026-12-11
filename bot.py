@@ -125,6 +125,8 @@ def get_candles(pair, timeframe):
         timeout=25
     )
 
+    if not response.ok:
+    print("OTCHARTS ERROR:", response.status_code, response.text[:500])
     response.raise_for_status()
     result = response.json()
     candles = result.get("candles", [])
